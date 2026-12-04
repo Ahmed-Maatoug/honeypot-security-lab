@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- XML declaration specifying standard UTF-8 character encoding -->
+
+<!--
+    =============================================================================
+    ACTIVITY_DETAIL.XML - Deep-Dive Incident Forensics & Threat Analysis Screen
+    =============================================================================
+    Opens when the user taps any attack card in FeedActivity.
+    Presents complete digital forensics for one trapped connection:
+    - Threat Severity Badge: Color-coded pill with severity name
+    - Attacker Origin: IP address & historical connection frequency
+    - Forensic Timestamp: Date & exact time of capture
+    - Provenance: Source tag ('REAL' network socket vs 'SIMULATED' demo)
+    - Credentials Captured: Username & password the attacker attempted
+    - Shell History: Raw commands typed into the honeypot prompt
+    - Rule Triggered: Polymorphic detection rule matched
+    - Plain-English Explanation: Educational breakdown of the attack intent
+    - Incident Response: Recommended firewall and mitigation action
+-->
+
+<!--
+    Root ScrollView: Allows smooth vertical scrolling across all forensic inspection cards
+    - xmlns:android -> Android core UI attributes namespace
+    - xmlns:app -> Material Design component attributes namespace
+    - android:layout_width="match_parent" -> Takes 100% of screen width
+    - android:layout_height="match_parent" -> Takes 100% of screen height
+    - android:background="@color/bg" -> Midnight dark background color (#0D1117)
+    - android:fillViewport="true" -> Stretches layout to fill entire screen even if content is short
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:fillViewport="true">
+
+    <!--
+        Main Vertical Container: Stacks the toolbar at the top and the forensic cards below
+        - android:layout_width="match_parent" -> Expands across entire parent ScrollView width
+        - android:layout_height="wrap_content" -> Automatically fits height of all cards combined
+        - android:orientation="vertical" -> Stacks child views in a vertical column
+    -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!--
+            MaterialToolbar: Top App Bar with back navigation
+            - android:id="@+id/toolbar" -> ID used in DetailActivity to handle back navigation click
+            - android:layout_width="match_parent" -> Spans entire screen width
+            - android:layout_height="?attr/actionBarSize" -> Standard toolbar height (~56dp)
+            - style="@style/ToolbarStyle" -> Applies dark theme typography and colors
+            - app:title="Incident Forensics" -> Title displayed at top of the forensics screen
+            - app:navigationIcon="@drawable/ic_back" -> Vector back arrow icon
+        -->
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            style="@style/ToolbarStyle"
+            app:title="Incident Forensics"
+            app:navigationIcon="@drawable/ic_back" />
+
+        <!--
+            Inner Content Container: Holds the badge and all 3 forensic cards
+            - android:layout_width="match_parent" -> Spans entire width
+            - android:layout_height="wrap_content" -> Fits content height
+            - android:orientation="vertical" -> Stacks badge and cards vertically
+            - android:padding="16dp" -> 16dp spacing padding around screen borders
+        -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!--
+                Threat Severity Pill Badge: Visual indicator at the top of the detail screen
+                - android:id="@+id/detail_badge" -> In Java: detailBadge.setText(sev.name()), tinted by severity
+                - android:layout_width="wrap_content" -> Fits text width with horizontal padding
+                - android:layout_height="wrap_content" -> Fits text height with vertical padding
+                - android:paddingStart="14dp" -> 14dp left internal padding
+                - android:paddingEnd="14dp" -> 14dp right internal padding
+                - android:paddingTop="6dp" -> 6dp top internal padding
+                - android:paddingBottom="6dp" -> 6dp bottom internal padding
+                - android:textColor="@color/bg" -> Dark contrast text on bright pill
+                - android:textSize="14sp" -> Clear, readable badge font size
+                - android:textStyle="bold" -> Thick font weight
+                - android:background="@drawable/badge_background" -> Capsule drawable shape
+                - android:layout_marginBottom="16dp" -> 16dp spacing gap below badge
+            -->
+            <TextView
+                android:id="@+id/detail_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:textColor="@color/bg"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:background="@drawable/badge_background"
+                android:layout_marginBottom="16dp" />
+
+            <!--
+                CARD 1: Forensic Data Card: Contains all raw telemetry collected from the attacker
+                - android:layout_width="match_parent" -> Expands across full width
+                - android:layout_height="wrap_content" -> Fits height of all forensic fields
+                - android:layout_marginBottom="12dp" -> 12dp spacing below card
+                - app:cardBackgroundColor="@color/card" -> Dark elevated card background (#161B22)
+                - app:cardCornerRadius="16dp" -> Modern rounded corners
+                - app:cardElevation="2dp" -> Subtle 2dp shadow depth
+                - app:strokeColor="@color/stroke" -> Crisp border stroke line (#30363D)
+                - app:strokeWidth="1dp" -> 1dp border thickness
+            -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                app:cardBackgroundColor="@color/card"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp"
+                app:strokeColor="@color/stroke"
+                app:strokeWidth="1dp">
+
+                <!--
+                    Inner Card Container: Vertical stack of forensic label-and-value pairs
+                    - android:layout_width="match_parent" -> Fills inner card width
+                    - android:layout_height="wrap_content" -> Fits content
+                    - android:orientation="vertical" -> Stacks telemetry fields top-to-bottom
+                    - android:padding="16dp" -> 16dp inner card padding
+                -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <!-- Label: Attacker IP Address -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🌐 Attacker IP Address"
+                        style="@style/TextStyle.Caption"
+                        android:textStyle="bold" />
+                    <!-- Value: Attacker IP Address (Monospace) -->
+                    <TextView
+                        android:id="@+id/detail_ip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text_primary"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:fontFamily="monospace"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="12dp" />
+
+                    <!-- Label: Historical Attack Frequency from this IP -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="📊 Attacks Recorded from this IP"
+                        style="@style/TextStyle.Caption"
+                        android:textStyle="bold" />
+                    <!-- Value: Historical Attack Frequency -->
+                    <TextView
+                        android:id="@+id/detail_ip_count"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/accent"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:fontFamily="monospace"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="12dp" />
+
+                    <!-- Label: Forensic Timestamp -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🕒 Timestamp of Capture"
+                        style="@style/TextStyle.Caption"
+                        android:textStyle="bold" />
+                    <!-- Value: Formatted Date & Time -->
+                    <TextView
+                        android:id="@+id/detail_time"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp"
+                        android:fontFamily="monospace"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="12dp" />
+
+                    <!-- Label: Traffic Provenance -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="📡 Traffic Provenance"
+                        style="@style/TextStyle.Caption"
+                        android:textStyle="bold" />
+                    <!-- Value: REAL vs SIMULATED -->
+                    <TextView
+                        android:id="@+id/detail_source"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="12dp" />
+
+                    <!-- Label: Attempted Username -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="👤 Username Attempted"
+                        style="@style/TextStyle.Caption"
+                        android:textStyle="bold" />
+                    <!-- Value: Username String -->
+                    <TextView
+                        android:id="@+id/detail_username"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/accent"
+                        android:textSize="16sp"
+                        android:fontFamily="monospace"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="12dp" />
+
+                    <!-- Label: Attempted Password -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🔑 Password Attempted"
+                        style="@style/TextStyle.Caption"
+                        android:textStyle="bold" />
+                    <!-- Value: Password String -->
+                    <TextView
+                        android:id="@+id/detail_password"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/danger"
+                        android:textSize="16sp"
+                        android:fontFamily="monospace"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="12dp" />
+
+                    <!-- Label: Shell Commands Typed -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="💻 Shell Commands Typed"
+                        style="@style/TextStyle.Caption"
+                        android:textStyle="bold" />
+                    <!-- Value: Shell Payload Text -->
+                    <TextView
+                        android:id="@+id/detail_commands"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/warning"
+                        android:textSize="14sp"
+                        android:fontFamily="monospace"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="12dp" />
+
+                    <!-- Label: Detection Rule Triggered -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="⚡ Detection Rule Triggered"
+                        style="@style/TextStyle.Caption"
+                        android:textStyle="bold" />
+                    <!-- Value: Polymorphic Rule Name -->
+                    <TextView
+                        android:id="@+id/detail_rule"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/accent"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:layout_marginTop="2dp" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!--
+                CARD 2: Educational Explanation Card: Explains attack mechanism in plain English
+                - android:layout_width="match_parent" -> Fills full screen width
+                - android:layout_height="wrap_content" -> Fits explanation text height
+                - android:layout_marginBottom="12dp" -> 12dp spacing below card
+                - app:cardBackgroundColor="@color/card" -> Dark card background
+                - app:cardCornerRadius="16dp" -> 16dp rounded corners
+                - app:cardElevation="2dp" -> 2dp card shadow
+                - app:strokeColor="@color/stroke" -> Border stroke line
+                - app:strokeWidth="1dp" -> 1dp border thickness
+            -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                app:cardBackgroundColor="@color/card"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp"
+                app:strokeColor="@color/stroke"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <!-- Card Header -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="❓ What does this mean?"
+                        android:textColor="@color/text_primary"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="8dp" />
+
+                    <!-- Dynamic Explanation Text -->
+                    <TextView
+                        android:id="@+id/detail_explanation"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="14sp"
+                        android:lineSpacingExtra="3dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!--
+                CARD 3: Recommended Incident Response Action Card: Mitigation steps for defenders
+                - android:layout_width="match_parent" -> Fills full screen width
+                - android:layout_height="wrap_content" -> Fits response action text height
+                - android:layout_marginBottom="16dp" -> 16dp spacing below card
+                - app:cardBackgroundColor="@color/card" -> Dark card background
+                - app:cardCornerRadius="16dp" -> 16dp rounded corners
+                - app:cardElevation="2dp" -> 2dp card shadow
+                - app:strokeColor="@color/stroke" -> Border stroke line
+                - app:strokeWidth="1dp" -> 1dp border thickness
+            -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="@color/card"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp"
+                app:strokeColor="@color/stroke"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <!-- Card Header -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🛡️ Recommended Incident Response"
+                        android:textColor="@color/text_primary"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="8dp" />
+
+                    <!-- Dynamic Action Text (Accent colored) -->
+                    <TextView
+                        android:id="@+id/detail_action"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/accent"
+                        android:textSize="14sp"
+                        android:lineSpacingExtra="3dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

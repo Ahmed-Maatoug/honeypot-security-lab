@@ -1,0 +1,797 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- XML declaration specifying standard UTF-8 character encoding -->
+
+<!--
+    =============================================================================
+    ACTIVITY_DASHBOARD.XML - Modern Cybersecurity SOC Dashboard Screen
+    =============================================================================
+    Primary operations dashboard for the PocketHoneypot application.
+    Features:
+    - 1. Top Brand Header: Shield logo, dual-tone title, analyst name, and logout button.
+    - 2. Decoy Server Control: Port 2222 listening indicator and Start/Stop toggle button.
+    - 3. Metrics Summary Row: 3 metric cards (Total, High, Critical threat counters).
+    - 4. Threat Severity Spectrum: Proportional color-coded distribution bar.
+    - 5. Top Attacker Intelligence: Most persistent adversary IP address tracker.
+    - 6. Navigation Hub: Direct access to Live Attack Stream and Detection Rules Engine.
+    - 7. Simulation Controls: Instant single attack, 6x brute-force wave, and memory reset.
+-->
+
+<!--
+    Root ScrollView: Allows full screen vertical scrolling across all SOC operational widgets
+    - xmlns:android -> Standard Android UI attributes namespace
+    - xmlns:app -> Material Design library namespace
+    - android:layout_width="match_parent" -> Takes 100% of device screen width
+    - android:layout_height="match_parent" -> Takes 100% of device screen height
+    - android:background="@color/bg" -> Midnight dark theme background (#0D1117)
+    - android:keepScreenOn="true" -> Keeps phone screen awake while monitoring attacks
+    - android:fillViewport="true" -> Ensures content fills entire scroll viewport
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:keepScreenOn="true"
+    android:fillViewport="true">
+
+    <!--
+        Main Container: Stacks all dashboard sections vertically with uniform 20dp padding
+        - android:layout_width="match_parent" -> Expands across entire screen width
+        - android:layout_height="wrap_content" -> Fits total height of all child cards
+        - android:orientation="vertical" -> Stacks widgets top to bottom
+        - android:padding="20dp" -> 20dp uniform outer margin padding
+    -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- ================================================================= -->
+        <!-- 1. TOP BRAND HEADER & ANALYST PROFILE ROW                         -->
+        <!-- ================================================================= -->
+        <!--
+            Brand Bar Row 1: Shield icon, "PocketHoneypot" title, and SOC Active pill
+            - android:layout_width="match_parent" -> Spans width
+            - android:layout_height="wrap_content" -> Fits content
+            - android:orientation="horizontal" -> Lays out icon, title, and badge in a row
+            - android:gravity="center_vertical" -> Centers items vertically
+            - android:layout_marginBottom="6dp" -> 6dp gap below top row
+        -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="6dp">
+
+            <!-- Cyber Shield Icon -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🛡️"
+                android:textSize="26sp"
+                android:layout_marginEnd="10dp" />
+
+            <!-- Brand Title Container: Dual-tone text ("Pocket" + "Honeypot") -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/app_title_pocket"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Pocket"
+                    android:textColor="@color/text_primary"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.02" />
+
+                <TextView
+                    android:id="@+id/app_title_honeypot"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Honeypot"
+                    android:textColor="@color/accent"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.02" />
+            </LinearLayout>
+
+            <!-- SOC Active Status Pill Badge -->
+            <TextView
+                android:id="@+id/badge_soc_active"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="● SOC ACTIVE"
+                android:textColor="@color/accent"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:paddingTop="5dp"
+                android:paddingBottom="5dp"
+                android:background="@drawable/badge_background"
+                android:backgroundTint="@color/accent_glow" />
+        </LinearLayout>
+
+        <!--
+            Brand Bar Row 2: Subtitle, Active Analyst Username, and Logout Button
+            - android:layout_width="match_parent" -> Spans width
+            - android:layout_height="wrap_content" -> Fits content
+            - android:orientation="horizontal" -> Positions profile text on left, logout on right
+            - android:gravity="center_vertical" -> Centers vertically
+            - android:layout_marginStart="36dp" -> Aligns text directly beneath the title
+            - android:layout_marginBottom="20dp" -> 20dp gap above server control card
+        -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginStart="36dp"
+            android:layout_marginBottom="20dp">
+
+            <!-- Analyst name and subtitle stack -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <!-- Active Analyst Username Display -->
+                <TextView
+                    android:id="@+id/dashboard_analyst_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Analyst: Commander"
+                    android:textColor="@color/accent"
+                    android:textSize="12sp"
+                    android:fontFamily="monospace"
+                    android:textStyle="bold" />
+
+                <!-- App Mission Subtitle -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Mobile Intrusion Sensor &amp; Threat Intelligence"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp"
+                    android:layout_marginTop="2dp" />
+            </LinearLayout>
+
+            <!-- Logout Button: Exits session and returns to AuthActivity -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_logout"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="🚪 Logout"
+                android:textColor="@color/danger"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:textAllCaps="false" />
+        </LinearLayout>
+
+        <!-- ================================================================= -->
+        <!-- 2. HERO SERVER CONTROL & SURVEILLANCE RADAR CARD                 -->
+        <!-- ================================================================= -->
+        <!--
+            Hero Card: Displays decoy server status and Start/Stop toggle button
+            - android:id="@+id/card_status" -> Card view ID
+            - app:cardBackgroundColor="@color/card" -> Dark surface color (#161B22)
+            - app:cardCornerRadius="20dp" -> 20dp smooth rounded corners
+            - app:strokeColor="@color/stroke" -> Border outline color (#30363D)
+            - app:strokeWidth="1dp" -> 1dp border thickness
+        -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardBackgroundColor="@color/card"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/stroke"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <!-- Top row: Header label + Port 2222 badge -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="12dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="DECOY SERVICE LISTENER"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="11sp"
+                        android:fontFamily="monospace"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.08" />
+
+                    <!-- Port Badge -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="PORT 2222"
+                        android:textColor="@color/accent"
+                        android:textSize="11sp"
+                        android:fontFamily="monospace"
+                        android:textStyle="bold"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:paddingTop="3dp"
+                        android:paddingBottom="3dp"
+                        android:background="@drawable/badge_background"
+                        android:backgroundTint="@color/card_elevated" />
+                </LinearLayout>
+
+                <!-- Middle row: Server listening status + Toggle Start/Stop button -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <!-- Main Status Line -->
+                        <TextView
+                            android:id="@+id/status_text"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="● Listening on port 2222"
+                            android:textColor="@color/accent"
+                            android:textSize="17sp"
+                            android:textStyle="bold" />
+
+                        <!-- Service Emulation Subtitle -->
+                        <TextView
+                            android:id="@+id/status_subtext"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Emulating Ubuntu 22.04 LTS (SSH/Telnet)"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="12sp"
+                            android:layout_marginTop="3dp" />
+                    </LinearLayout>
+
+                    <!-- Toggle Button (Start / Stop HoneypotServer) -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_toggle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="44dp"
+                        android:text="Stop"
+                        android:textColor="@color/bg"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="@color/accent"
+                        app:cornerRadius="12dp"
+                        app:elevation="0dp"
+                        android:paddingStart="20dp"
+                        android:paddingEnd="20dp"
+                        android:textAllCaps="false" />
+                </LinearLayout>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ================================================================= -->
+        <!-- 3. METRICS ROW (3 Cards: Total / High / Critical)                -->
+        <!-- ================================================================= -->
+        <!--
+            Metrics Row: 3 equal-width cards displaying live numeric telemetry
+            - android:layout_width="match_parent" -> Spans width
+            - android:layout_height="wrap_content" -> Fits content
+            - android:orientation="horizontal" -> 3 columns side-by-side
+            - android:layout_marginBottom="16dp" -> 16dp gap below row
+        -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <!-- Card A: Total Attacks Captured -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_total"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                app:cardBackgroundColor="@color/card"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/stroke"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp"
+                    android:gravity="center">
+
+                    <TextView
+                        android:id="@+id/count_total"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:textColor="@color/accent"
+                        android:textSize="28sp"
+                        android:textStyle="bold"
+                        android:fontFamily="monospace" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Total"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:layout_marginTop="2dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Card B: High Severity Attacks (Brute-Force) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_high"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="3dp"
+                android:layout_marginEnd="3dp"
+                app:cardBackgroundColor="@color/card"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/stroke"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp"
+                    android:gravity="center">
+
+                    <TextView
+                        android:id="@+id/count_high"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:textColor="@color/high"
+                        android:textSize="28sp"
+                        android:textStyle="bold"
+                        android:fontFamily="monospace" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="High"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:layout_marginTop="2dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Card C: Critical Severity Attacks (Malicious Commands / Exploits) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_critical"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                app:cardBackgroundColor="@color/card"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/stroke"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp"
+                    android:gravity="center">
+
+                    <TextView
+                        android:id="@+id/count_critical"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:textColor="@color/danger"
+                        android:textSize="28sp"
+                        android:textStyle="bold"
+                        android:fontFamily="monospace" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Critical"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:layout_marginTop="2dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+        <!-- ================================================================= -->
+        <!-- 4. SEVERITY DISTRIBUTION SPECTRUM CARD                            -->
+        <!-- ================================================================= -->
+        <!--
+            Spectrum Card: Shows visual horizontal distribution bar of attack severities
+            - app:cardBackgroundColor="@color/card" -> Dark surface
+            - app:cardCornerRadius="18dp" -> 18dp rounded corners
+        -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardBackgroundColor="@color/card"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/stroke"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <!-- Header with Legend -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="12dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="📊 Threat Severity Spectrum"
+                        android:textColor="@color/text_primary"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <!-- Legend chips -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="● Low   ● High   ● Crit"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="11sp"
+                        android:fontFamily="monospace" />
+                </LinearLayout>
+
+                <!-- Proportional Bar Container: 10dp slim segmented bar -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="10dp"
+                    app:cardCornerRadius="5dp"
+                    app:cardElevation="0dp"
+                    app:cardBackgroundColor="@color/grey_bar"
+                    app:strokeWidth="0dp">
+
+                    <!-- Inner segment views adjusted dynamically by layout_weight in DashboardActivity -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="horizontal">
+
+                        <!-- Low Severity segment (Green) -->
+                        <View
+                            android:id="@+id/bar_low"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:background="@color/severity_low" />
+
+                        <!-- Medium Severity segment (Yellow) -->
+                        <View
+                            android:id="@+id/bar_medium"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:background="@color/severity_medium" />
+
+                        <!-- High Severity segment (Orange) -->
+                        <View
+                            android:id="@+id/bar_high"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:background="@color/severity_high" />
+
+                        <!-- Critical Severity segment (Red) -->
+                        <View
+                            android:id="@+id/bar_critical"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:background="@color/severity_critical" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ================================================================= -->
+        <!-- 5. TOP ATTACKER INTELLIGENCE CARD                                 -->
+        <!-- ================================================================= -->
+        <!--
+            Top Attacker Card: Identifies IP with highest frequency of attacks
+            - app:cardBackgroundColor="@color/card" -> Dark surface
+            - app:cardCornerRadius="18dp" -> 18dp rounded corners
+        -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardBackgroundColor="@color/card"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/stroke"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="18dp"
+                android:gravity="center_vertical">
+
+                <!-- Target Crosshair Emoji -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🎯"
+                    android:textSize="24sp"
+                    android:layout_marginEnd="14dp" />
+
+                <!-- IP information column -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="TOP ATTACKER ORIGIN"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="11sp"
+                        android:fontFamily="monospace"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.06" />
+
+                    <!-- Dynamic Top Attacker IP String -->
+                    <TextView
+                        android:id="@+id/top_attacker_text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="No attacks yet"
+                        android:textColor="@color/text_primary"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:fontFamily="monospace"
+                        android:layout_marginTop="2dp" />
+                </LinearLayout>
+
+                <!-- Static IP Tracker Pill -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="IP TRACKER"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="10sp"
+                    android:fontFamily="monospace"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:background="@drawable/badge_background"
+                    android:backgroundTint="@color/card_elevated" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ================================================================= -->
+        <!-- 6. NAVIGATION CARDS ROW (Live Feed & Detection Rules)            -->
+        <!-- ================================================================= -->
+        <!--
+            Navigation Row: Two clickable cards navigating to FeedActivity and RulesActivity
+            - android:orientation="horizontal" -> Two equal-width cards
+        -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="20dp">
+
+            <!-- Card 1: Navigate to Live Attack Stream (FeedActivity) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_feed"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:clickable="true"
+                android:focusable="true"
+                app:cardBackgroundColor="@color/card"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/stroke"
+                app:strokeWidth="1dp"
+                app:rippleColor="@color/ripple_dark">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="📡"
+                        android:textSize="26sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Live Feed"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:layout_marginTop="6dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Stream forensics ➔"
+                        android:textColor="@color/accent"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:layout_marginTop="2dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Card 2: Navigate to Detection Rules Engine (RulesActivity) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_rules"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:clickable="true"
+                android:focusable="true"
+                app:cardBackgroundColor="@color/card"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/stroke"
+                app:strokeWidth="1dp"
+                app:rippleColor="@color/ripple_dark">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🔍"
+                        android:textSize="26sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Rules Engine"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:layout_marginTop="6dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Polymorphic rules ➔"
+                        android:textColor="@color/accent"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:layout_marginTop="2dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+        <!-- ================================================================= -->
+        <!-- 7. THREAT SIMULATION CONTROLS                                     -->
+        <!-- ================================================================= -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="TEST &amp; SIMULATION CONTROLS"
+            android:textColor="@color/text_secondary"
+            android:textSize="11sp"
+            android:fontFamily="monospace"
+            android:textStyle="bold"
+            android:letterSpacing="0.08"
+            android:layout_marginBottom="10dp" />
+
+        <!-- Button 1: Simulate Single Attack (Solid Emerald) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_simulate"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginBottom="10dp"
+            android:text="⚡ Simulate Single Attack"
+            android:textColor="@color/bg"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:backgroundTint="@color/accent"
+            app:cornerRadius="14dp"
+            app:elevation="0dp"
+            android:textAllCaps="false" />
+
+        <!-- Button 2: Simulate Brute Force Wave (6x burst) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_burst"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginBottom="10dp"
+            android:text="💥 Simulate Brute-Force Wave (6x)"
+            android:textColor="@color/high"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:backgroundTint="@color/card"
+            app:strokeColor="@color/high"
+            app:strokeWidth="1.5dp"
+            app:cornerRadius="14dp"
+            app:elevation="0dp"
+            android:textAllCaps="false" />
+
+        <!-- Button 3: Reset Honeypot Memory (Clears all captured logs) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_clear"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="🗑️ Reset Honeypot Memory"
+            android:textColor="@color/danger"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            app:backgroundTint="@color/card"
+            app:strokeColor="@color/stroke"
+            app:strokeWidth="1dp"
+            app:cornerRadius="14dp"
+            app:elevation="0dp"
+            android:textAllCaps="false" />
+
+    </LinearLayout>
+</ScrollView>

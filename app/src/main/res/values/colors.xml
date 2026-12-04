@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    =============================================================================
+    COLORS.XML - Cyber Security Operations Center (SOC) Color Palette
+    =============================================================================
+    This file defines all colors used throughout the PocketHoneypot application.
+    The theme uses a modern, high-contrast dark palette inspired by professional
+    cybersecurity dashboards (CrowdStrike, Splunk, Sentinel).
+-->
+<resources>
+    <!-- Background colors: Deep midnight blue/black for OLED-friendly dark mode -->
+    <color name="bg">#0D1117</color>              <!-- Primary app background -->
+    <color name="card">#161B22</color>            <!-- Surface color for cards -->
+    <color name="card_elevated">#21262D</color>   <!-- Slightly lighter card surface -->
+    <color name="stroke">#30363D</color>          <!-- Subtle border outline around cards -->
+    <color name="stroke_accent">#00E5A8</color>   <!-- Glowing border outline for active status -->
+
+    <!-- Cyber Neon Accents -->
+    <color name="accent">#00E5A8</color>          <!-- Cyber emerald green: active status, online, low risk -->
+    <color name="accent_glow">#2200E5A8</color>   <!-- Translucent green glow -->
+    <color name="warning">#FFB020</color>         <!-- Amber/Yellow: medium severity -->
+    <color name="high">#FF7A45</color>            <!-- Fiery Orange: high severity / brute-force -->
+    <color name="danger">#FF4D4D</color>          <!-- Neon Crimson: critical severity / malicious commands -->
+    <color name="danger_glow">#22FF4D4D</color>   <!-- Translucent red glow -->
+
+    <!-- Typography colors -->
+    <color name="text_primary">#F0F6FC</color>    <!-- Crisp bright white-blue for titles & values -->
+    <color name="text_secondary">#8B949E</color>  <!-- Muted slate grey for labels & timestamps -->
+    <color name="text_dim">#6E7681</color>        <!-- Dim text for secondary hints -->
+
+    <!-- Threat Severity Badges -->
+    <color name="severity_low">#00E5A8</color>      <!-- Safe / Info / Reconnaissance -->
+    <color name="severity_medium">#FFB020</color>   <!-- Suspicious / Probe -->
+    <color name="severity_high">#FF7A45</color>     <!-- High risk / Brute-force burst -->
+    <color name="severity_critical">#FF4D4D</color> <!-- Critical risk / Remote exploit / Shell injection -->
+
+    <!-- Distribution Bar Base -->
+    <color name="grey_bar">#21262D</color>        <!-- Empty placeholder for severity bar -->
+    <color name="ripple_dark">#2B323B</color>     <!-- Card click ripple feedback -->
+</resources>

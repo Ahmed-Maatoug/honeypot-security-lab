@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    BADGE_BACKGROUND.XML - Rounded Pill Shape for Threat Severity Badges
+    Used in Live Feed items and Detail screen to highlight threat levels.
+    Tinted dynamically in Java using ColorStateList based on severity.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <!-- Fully rounded capsule / pill edges -->
+    <corners android:radius="100dp" />
+    <!-- Default background color (overridden dynamically in code) -->
+    <solid android:color="@color/accent" />
+</shape>

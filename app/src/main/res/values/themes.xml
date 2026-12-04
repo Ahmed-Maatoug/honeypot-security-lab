@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    =============================================================================
+    THEMES.XML - Global Styles and Typography Hierarchy
+    =============================================================================
+    Defines the global application theme (dark mode, no action bar) and reusable
+    text styles (Title, Subtitle, Body, Caption) for consistent typography.
+-->
+<resources>
+    <!-- Base application theme: MaterialComponents Dark Theme with No ActionBar -->
+    <style name="Theme.PocketHoneypot" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Primary branding colors -->
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorPrimaryVariant">@color/accent</item>
+        <item name="colorOnPrimary">@color/bg</item>
+        <item name="colorSecondary">@color/accent</item>
+        <item name="colorOnSecondary">@color/bg</item>
+
+        <!-- System bar colors: Match dark background for seamless edge-to-edge feel -->
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <!-- Base text style -->
+    <style name="TextStyle">
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <!-- Title style: 24sp Bold with crisp white-blue text -->
+    <style name="TextStyle.Title">
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:letterSpacing">0.04</item>
+    </style>
+
+    <!-- Futuristic Brand Title style -->
+    <style name="TextStyle.BrandTitle">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">sans-serif-black</item>
+        <item name="android:letterSpacing">0.06</item>
+    </style>
+
+    <!-- Subtitle style: 14sp for section headers -->
+    <style name="TextStyle.Subtitle">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:letterSpacing">0.05</item>
+    </style>
+
+    <!-- Body text style: 15sp for primary content -->
+    <style name="TextStyle.Body">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:lineSpacingExtra">3dp</item>
+    </style>
+
+    <!-- Caption text style: 12sp for secondary labels and hints -->
+    <style name="TextStyle.Caption">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <!-- Toolbar style: Dark background with crisp navigation icon and title tint -->
+    <style name="ToolbarStyle" parent="Widget.MaterialComponents.Toolbar">
+        <item name="android:background">@color/bg</item>
+        <item name="titleTextColor">@color/text_primary</item>
+        <item name="navigationIconTint">@color/text_primary</item>
+        <item name="titleTextAppearance">@style/TextStyle.Title</item>
+    </style>
+</resources>

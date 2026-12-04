@@ -1,0 +1,176 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.thunderlock.pockethoneypot"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="24"
+9        android:targetSdkVersion="34" />
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->C:\Users\thund\Desktop\Honeypot project\app\src\main\AndroidManifest.xml:4:5-67
+11-->C:\Users\thund\Desktop\Honeypot project\app\src\main\AndroidManifest.xml:4:22-64
+12
+13    <permission
+13-->[androidx.core:core:1.9.0] C:\Users\thund\.gradle\caches\transforms-3\a309491863f1cad1388d82071cb60f8c\transformed\core-1.9.0\AndroidManifest.xml:22:5-24:47
+14        android:name="com.thunderlock.pockethoneypot.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+14-->[androidx.core:core:1.9.0] C:\Users\thund\.gradle\caches\transforms-3\a309491863f1cad1388d82071cb60f8c\transformed\core-1.9.0\AndroidManifest.xml:23:9-81
+15        android:protectionLevel="signature" />
+15-->[androidx.core:core:1.9.0] C:\Users\thund\.gradle\caches\transforms-3\a309491863f1cad1388d82071cb60f8c\transformed\core-1.9.0\AndroidManifest.xml:24:9-44
+16
+17    <uses-permission android:name="com.thunderlock.pockethoneypot.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+17-->[androidx.core:core:1.9.0] C:\Users\thund\.gradle\caches\transforms-3\a309491863f1cad1388d82071cb60f8c\transformed\core-1.9.0\AndroidManifest.xml:26:5-97
+17-->[androidx.core:core:1.9.0] C:\Users\thund\.gradle\caches\transforms-3\a309491863f1cad1388d82071cb60f8c\transformed\core-1.9.0\AndroidManifest.xml:26:22-94
+18
+19    <application
+19-->C:\Users\thund\Desktop\Honeypot project\app\src\main\AndroidManifest.xml:6:5-50:19
+20        android:name="com.thunderlock.pockethoneypot.PocketHoneypotApp"
+20-->C:\Users\thund\Desktop\Honeypot project\app\src\main\AndroidManifest.xml:7:9-42
+21        android:allowBackup="true"
+21-->C:\Users\thund\Desktop\Honeypot project\app\src\main\AndroidManifest.xml:8:9-35
+22        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+22-->[androidx.core:core:1.9.0] C:\Users\thund\.gradle\caches\transforms-3\a309491863f1cad1388d82071cb60f8c\transformed\core-1.9.0\AndroidManifest.xml:28:18-86
+23        android:debuggable="true"
+24        android:extractNativeLibs="false"
+25        android:icon="@mipmap/ic_launcher"
+25-->C:\Users\thund\Desktop\Honeypot project\app\src\main\AndroidManifest.xml:9:9-43
+26        android:label="PocketHoneypot"
+26-->C:\Users\thund\Desktop\Honeypot project\app\src\main\AndroidManifest.xml:10:9-39
+27        android:roundIcon="@mipmap/ic_launcher_round"
+27-->C:\Users\thund\Desktop\Honeypot project\app\src\main\AndroidManifest.xml:11:9-54
+28        android:supportsRtl="true"
+28-->C:\Users\thund\Desktop\Honeypot project\app\src\main\AndroidManifest.xml:12:9-35
+29        android:testOnly="true"
+30        android:theme="@style/Theme.PocketHoneypot" >
+30-->C:\Users\thund\Desktop\Honeypot project\app\src\main\AndroidManifest.xml:13:9-52
+31
+32        <!-- Entry Gateway: Multi-factor Analyst Authentication & Enrollment -->
+33        <activity
+33-->C:\Users\thund\Desktop\Honeypot project\app\src\main\AndroidManifest.xml:16:9-24:20
+34            android:name="com.thunderlock.pockethoneypot.AuthActivity"
+34-->C:\Users\thund\Desktop\Honeypot project\app\src\main\AndroidManifest.xml:17:13-41
+35            android:exported="true"
+35-->C:\Users\thund\Desktop\Honeypot project\app\src\main\AndroidManifest.xml:18:13-36
+36            android:screenOrientation="portrait" >
+36-->C:\Users\thund\Desktop\Honeypot project\app\src\main\AndroidManifest.xml:19:13-49
+37            <intent-filter>
+37-->C:\Users\thund\Desktop\Honeypot project\app\src\main\AndroidManifest.xml:20:13-23:29
+38                <action android:name="android.intent.action.MAIN" />
+38-->C:\Users\thund\Desktop\Honeypot project\app\src\main\AndroidManifest.xml:21:17-69
+38-->C:\Users\thund\Desktop\Honeypot project\app\src\main\AndroidManifest.xml:21:25-66
+39
+40                <category android:name="android.intent.category.LAUNCHER" />
+40-->C:\Users\thund\Desktop\Honeypot project\app\src\main\AndroidManifest.xml:22:17-77
+40-->C:\Users\thund\Desktop\Honeypot project\app\src\main\AndroidManifest.xml:22:27-74
+41            </intent-filter>
+42        </activity>
+43
+44        <!-- Main Security Operations Center (SOC) Dashboard -->
+45        <activity
+45-->C:\Users\thund\Desktop\Honeypot project\app\src\main\AndroidManifest.xml:27:9-30:52
+46            android:name="com.thunderlock.pockethoneypot.DashboardActivity"
+46-->C:\Users\thund\Desktop\Honeypot project\app\src\main\AndroidManifest.xml:28:13-46
+47            android:exported="false"
+47-->C:\Users\thund\Desktop\Honeypot project\app\src\main\AndroidManifest.xml:29:13-37
+48            android:screenOrientation="portrait" />
+48-->C:\Users\thund\Desktop\Honeypot project\app\src\main\AndroidManifest.xml:30:13-49
+49
+50        <!-- Live Forensic Stream -->
+51        <activity
+51-->C:\Users\thund\Desktop\Honeypot project\app\src\main\AndroidManifest.xml:33:9-36:52
+52            android:name="com.thunderlock.pockethoneypot.FeedActivity"
+52-->C:\Users\thund\Desktop\Honeypot project\app\src\main\AndroidManifest.xml:34:13-41
+53            android:exported="false"
+53-->C:\Users\thund\Desktop\Honeypot project\app\src\main\AndroidManifest.xml:35:13-37
+54            android:screenOrientation="portrait" />
+54-->C:\Users\thund\Desktop\Honeypot project\app\src\main\AndroidManifest.xml:36:13-49
+55
+56        <!-- Deep-Dive Incident Investigation -->
+57        <activity
+57-->C:\Users\thund\Desktop\Honeypot project\app\src\main\AndroidManifest.xml:39:9-42:52
+58            android:name="com.thunderlock.pockethoneypot.DetailActivity"
+58-->C:\Users\thund\Desktop\Honeypot project\app\src\main\AndroidManifest.xml:40:13-43
+59            android:exported="false"
+59-->C:\Users\thund\Desktop\Honeypot project\app\src\main\AndroidManifest.xml:41:13-37
+60            android:screenOrientation="portrait" />
+60-->C:\Users\thund\Desktop\Honeypot project\app\src\main\AndroidManifest.xml:42:13-49
+61
+62        <!-- Polymorphic Rule Engine Inspector -->
+63        <activity
+63-->C:\Users\thund\Desktop\Honeypot project\app\src\main\AndroidManifest.xml:45:9-48:52
+64            android:name="com.thunderlock.pockethoneypot.RulesActivity"
+64-->C:\Users\thund\Desktop\Honeypot project\app\src\main\AndroidManifest.xml:46:13-42
+65            android:exported="false"
+65-->C:\Users\thund\Desktop\Honeypot project\app\src\main\AndroidManifest.xml:47:13-37
+66            android:screenOrientation="portrait" />
+66-->C:\Users\thund\Desktop\Honeypot project\app\src\main\AndroidManifest.xml:48:13-49
+67
+68        <provider
+68-->[androidx.emoji2:emoji2:1.2.0] C:\Users\thund\.gradle\caches\transforms-3\70145bbbde0c2efc56f871bf5a5b1060\transformed\emoji2-1.2.0\AndroidManifest.xml:24:9-32:20
+69            android:name="androidx.startup.InitializationProvider"
+69-->[androidx.emoji2:emoji2:1.2.0] C:\Users\thund\.gradle\caches\transforms-3\70145bbbde0c2efc56f871bf5a5b1060\transformed\emoji2-1.2.0\AndroidManifest.xml:25:13-67
+70            android:authorities="com.thunderlock.pockethoneypot.androidx-startup"
+70-->[androidx.emoji2:emoji2:1.2.0] C:\Users\thund\.gradle\caches\transforms-3\70145bbbde0c2efc56f871bf5a5b1060\transformed\emoji2-1.2.0\AndroidManifest.xml:26:13-68
+71            android:exported="false" >
+71-->[androidx.emoji2:emoji2:1.2.0] C:\Users\thund\.gradle\caches\transforms-3\70145bbbde0c2efc56f871bf5a5b1060\transformed\emoji2-1.2.0\AndroidManifest.xml:27:13-37
+72            <meta-data
+72-->[androidx.emoji2:emoji2:1.2.0] C:\Users\thund\.gradle\caches\transforms-3\70145bbbde0c2efc56f871bf5a5b1060\transformed\emoji2-1.2.0\AndroidManifest.xml:29:13-31:52
+73                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+73-->[androidx.emoji2:emoji2:1.2.0] C:\Users\thund\.gradle\caches\transforms-3\70145bbbde0c2efc56f871bf5a5b1060\transformed\emoji2-1.2.0\AndroidManifest.xml:30:17-75
+74                android:value="androidx.startup" />
+74-->[androidx.emoji2:emoji2:1.2.0] C:\Users\thund\.gradle\caches\transforms-3\70145bbbde0c2efc56f871bf5a5b1060\transformed\emoji2-1.2.0\AndroidManifest.xml:31:17-49
+75            <meta-data
+75-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\thund\.gradle\caches\transforms-3\8c09915ed6a0dc01715a9483156714de\transformed\lifecycle-process-2.6.1\AndroidManifest.xml:29:13-31:52
+76                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+76-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\thund\.gradle\caches\transforms-3\8c09915ed6a0dc01715a9483156714de\transformed\lifecycle-process-2.6.1\AndroidManifest.xml:30:17-78
+77                android:value="androidx.startup" />
+77-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\thund\.gradle\caches\transforms-3\8c09915ed6a0dc01715a9483156714de\transformed\lifecycle-process-2.6.1\AndroidManifest.xml:31:17-49
+78            <meta-data
+78-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\thund\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:29:13-31:52
+79                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+79-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\thund\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:30:17-85
+80                android:value="androidx.startup" />
+80-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\thund\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:31:17-49
+81        </provider>
+82
+83        <receiver
+83-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\thund\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:34:9-52:20
+84            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+84-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\thund\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:35:13-76
+85            android:directBootAware="false"
+85-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\thund\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:36:13-44
+86            android:enabled="true"
+86-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\thund\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:37:13-35
+87            android:exported="true"
+87-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\thund\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:38:13-36
+88            android:permission="android.permission.DUMP" >
+88-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\thund\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:39:13-57
+89            <intent-filter>
+89-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\thund\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:40:13-42:29
+90                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+90-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\thund\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:17-91
+90-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\thund\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:25-88
+91            </intent-filter>
+92            <intent-filter>
+92-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\thund\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:43:13-45:29
+93                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+93-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\thund\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:17-85
+93-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\thund\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:25-82
+94            </intent-filter>
+95            <intent-filter>
+95-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\thund\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:46:13-48:29
+96                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+96-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\thund\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:17-88
+96-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\thund\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:25-85
+97            </intent-filter>
+98            <intent-filter>
+98-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\thund\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:49:13-51:29
+99                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+99-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\thund\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:17-95
+99-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\thund\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:25-92
+100            </intent-filter>
+101        </receiver>
+102    </application>
+103
+104</manifest>

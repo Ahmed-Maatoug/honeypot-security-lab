@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    ROUNDED_BUTTON.XML - Primary Button Shape
+    Gives primary action buttons (like Start/Stop and Simulate) smooth rounded
+    corners with the signature cyber-emerald accent color.
+-->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/ripple_dark">
+    <item>
+        <shape android:shape="rectangle">
+            <!-- Modern rounded corners -->
+            <corners android:radius="14dp" />
+            <!-- Cyber emerald solid background -->
+            <solid android:color="@color/accent" />
+        </shape>
+    </item>
+</ripple>

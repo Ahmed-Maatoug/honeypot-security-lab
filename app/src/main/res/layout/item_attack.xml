@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- XML declaration specifying standard UTF-8 character encoding -->
+
+<!--
+    =============================================================================
+    ITEM_ATTACK.XML - Modern Attack Stream Card Layout
+    =============================================================================
+    Inflated by AttackAdapter.java for every AttackEvent in the RecyclerView list.
+    Presents captured attack forensics with a high-contrast layout,
+    clean spacing, monospaced IP, and prominent badge styling.
+-->
+
+<!--
+    Root MaterialCardView: Individual card containing one attack's summary data
+    - xmlns:android -> Android framework namespace
+    - xmlns:app -> Material Design namespace
+    - android:layout_width="match_parent" -> Card expands across the full list width
+    - android:layout_height="wrap_content" -> Card height automatically fits its contents
+    - android:layout_marginBottom="10dp" -> 10dp vertical gap between consecutive cards in list
+    - android:clickable="true" -> Enables touch click events (opening DetailActivity)
+    - android:focusable="true" -> Enables accessibility focus and keyboard navigation
+    - app:cardBackgroundColor="@color/card" -> Dark elevated card surface color (#161B22)
+    - app:cardCornerRadius="16dp" -> Rounded corners with 16dp radius
+    - app:cardElevation="0dp" -> Flat elevation style (no shadow blur)
+    - app:strokeColor="@color/stroke" -> Subtle border outline color (#30363D)
+    - app:strokeWidth="1dp" -> Thin 1dp crisp boundary line
+    - app:rippleColor="@color/ripple_dark" -> Visual ink ripple effect when tapped by user
+-->
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    android:clickable="true"
+    android:focusable="true"
+    app:cardBackgroundColor="@color/card"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="0dp"
+    app:strokeColor="@color/stroke"
+    app:strokeWidth="1dp"
+    app:rippleColor="@color/ripple_dark">
+
+    <!--
+        Inner LinearLayout: Horizontally aligns badge (left), IP/credentials (middle), time/rule (right)
+        - android:layout_width="match_parent" -> Stretches across entire inner card width
+        - android:layout_height="wrap_content" -> Fits content height
+        - android:orientation="horizontal" -> Lays out child views in a horizontal row
+        - android:padding="16dp" -> 16dp spacing padding between card edge and inner elements
+        - android:gravity="center_vertical" -> Centers all items vertically inside the row
+    -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:gravity="center_vertical">
+
+        <!--
+            Threat Severity Pill Badge: Left visual indicator
+            - android:id="@+id/badge_text" -> In Java: badge.setText(sev.name()), tint background color
+            - android:layout_width="wrap_content" -> Fits text width with padding
+            - android:layout_height="wrap_content" -> Fits text height with padding
+            - android:paddingStart="12dp" -> Left internal padding
+            - android:paddingEnd="12dp" -> Right internal padding
+            - android:paddingTop="5dp" -> Top internal padding
+            - android:paddingBottom="5dp" -> Bottom internal padding
+            - android:textColor="@color/bg" -> Dark text color on bright pill background
+            - android:textSize="11sp" -> Compact badge font size
+            - android:textStyle="bold" -> Thick font weight for legibility
+            - android:fontFamily="monospace" -> Hacker/terminal monospace font style
+            - android:background="@drawable/badge_background" -> Rounded capsule background drawable
+            - android:text="LOW" -> Placeholder text replaced dynamically at runtime
+        -->
+        <TextView
+            android:id="@+id/badge_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:paddingTop="5dp"
+            android:paddingBottom="5dp"
+            android:textColor="@color/bg"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:fontFamily="monospace"
+            android:background="@drawable/badge_background"
+            android:text="LOW" />
+
+        <!--
+            Middle Column LinearLayout: Contains attacker IP address and attempted credentials
+            - android:layout_width="0dp" -> Uses layout_weight to dynamically absorb available width
+            - android:layout_height="wrap_content" -> Fits text height
+            - android:layout_weight="1" -> Expands to fill all flexible horizontal space in row
+            - android:orientation="vertical" -> Stacks IP on top of credentials
+            - android:layout_marginStart="14dp" -> 14dp spacing from severity badge
+        -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:layout_marginStart="14dp">
+
+            <!--
+                Attacker IP Address:
+                - android:id="@+id/ip_text" -> In Java: ipText.setText(event.getIpAddress())
+                - android:layout_width="wrap_content" -> Sized to IP string length
+                - android:layout_height="wrap_content" -> Sized to text height
+                - android:textColor="@color/text_primary" -> Bright high-contrast white text
+                - android:textSize="15sp" -> Clear, readable font size
+                - android:textStyle="bold" -> Bold weight for primary data point
+                - android:fontFamily="monospace" -> Terminal monospaced font
+                - android:text="0.0.0.0" -> Default placeholder IP
+            -->
+            <TextView
+                android:id="@+id/ip_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:text="0.0.0.0" />
+
+            <!--
+                Attempted Credentials:
+                - android:id="@+id/credentials_text" -> In Java: credText.setText(user + " / " + pass)
+                - android:layout_width="wrap_content" -> Sized to content
+                - android:layout_height="wrap_content" -> Sized to content
+                - android:textColor="@color/text_secondary" -> Muted gray text color
+                - android:textSize="12sp" -> Subtitle font size
+                - android:fontFamily="monospace" -> Monospaced terminal font
+                - android:text="user / pass" -> Placeholder username/password pair
+                - android:layout_marginTop="2dp" -> 2dp gap below IP address
+            -->
+            <TextView
+                android:id="@+id/credentials_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp"
+                android:fontFamily="monospace"
+                android:text="user / pass"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+
+        <!--
+            Right Column LinearLayout: Contains timestamp and rule name
+            - android:layout_width="wrap_content" -> Sized to fit widest child element
+            - android:layout_height="wrap_content" -> Sized to content height
+            - android:orientation="vertical" -> Stacks timestamp above detection rule
+            - android:gravity="end" -> Right-aligns both text elements
+        -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="end">
+
+            <!--
+                Timestamp of Capture:
+                - android:id="@+id/time_text" -> In Java: timeText.setText(event.getFormattedTime())
+                - android:layout_width="wrap_content" -> Sized to time string
+                - android:layout_height="wrap_content" -> Sized to text height
+                - android:textColor="@color/text_secondary" -> Subtle secondary text color
+                - android:textSize="12sp" -> Compact metadata font size
+                - android:fontFamily="monospace" -> Terminal monospace font
+                - android:text="00:00:00" -> Placeholder time string
+            -->
+            <TextView
+                android:id="@+id/time_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp"
+                android:fontFamily="monospace"
+                android:text="00:00:00" />
+
+            <!--
+                Matched Detection Rule Name:
+                - android:id="@+id/rule_text" -> In Java: ruleText.setText(event.getMatchedRuleName())
+                - android:layout_width="wrap_content" -> Sized to rule name string
+                - android:layout_height="wrap_content" -> Sized to text height
+                - android:textColor="@color/accent" -> Highlighting cyber emerald color
+                - android:textSize="11sp" -> Compact tag font size
+                - android:textStyle="bold" -> Bold weight to draw attention
+                - android:text="None" -> Default fallback when no rule matched
+                - android:layout_marginTop="3dp" -> 3dp gap below time
+            -->
+            <TextView
+                android:id="@+id/rule_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/accent"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:text="None"
+                android:layout_marginTop="3dp" />
+        </LinearLayout>
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

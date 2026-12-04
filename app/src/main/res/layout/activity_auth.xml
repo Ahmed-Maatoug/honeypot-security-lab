@@ -1,0 +1,475 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- XML declaration specifying standard UTF-8 character encoding -->
+
+<!--
+    =============================================================================
+    ACTIVITY_AUTH.XML - Multi-User Cybersecurity Access Portal Screen
+    =============================================================================
+    Provides complete multi-user registration, custom pattern unlock canvas,
+    password fallback unlock, and seamless switching between Login and Register modes.
+    Contains:
+    1. Shield icon brand badge and cyber header.
+    2. Tab switch selector: "Sign In" vs "Register New User".
+    3. Container A: Login view (username input, pattern lock view, password fallback).
+    4. Container B: Registration view (new username, password, custom pattern drawing).
+-->
+
+<!--
+    Root ScrollView: Allows smooth scrolling on smaller devices or when soft keyboard opens
+    - xmlns:android -> Android framework UI namespace
+    - xmlns:app -> Material Design components namespace
+    - android:layout_width="match_parent" -> Takes 100% of screen width
+    - android:layout_height="match_parent" -> Takes 100% of screen height
+    - android:background="@color/bg" -> Midnight dark background (#0D1117)
+    - android:fillViewport="true" -> Expands inner layout to full screen height
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:fillViewport="true">
+
+    <!--
+        Main Vertical Container: Centers all login/registration controls horizontally
+        - android:layout_width="match_parent" -> Matches parent width
+        - android:layout_height="wrap_content" -> Fits combined height of form fields
+        - android:orientation="vertical" -> Stacks child views in a vertical column
+        - android:padding="24dp" -> 24dp padding around screen edges
+        - android:gravity="center_horizontal" -> Centers all child elements horizontally
+    -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:gravity="center_horizontal">
+
+        <!--
+            Shield Icon Badge: Circular glowing cyber badge
+            - android:layout_width="60dp" -> Fixed 60dp badge width
+            - android:layout_height="60dp" -> Fixed 60dp badge height
+            - android:background="@drawable/badge_background" -> Rounded capsule/circle shape
+            - android:backgroundTint="@color/accent_glow" -> Glowing translucent emerald tint
+            - android:layout_marginTop="16dp" -> 16dp spacing from top of screen
+            - android:layout_marginBottom="12dp" -> 12dp spacing below shield
+        -->
+        <FrameLayout
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:background="@drawable/badge_background"
+            android:backgroundTint="@color/accent_glow"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="12dp">
+
+            <!--
+                Shield Emoji: Centered inside glowing badge
+                - android:layout_width="wrap_content" -> Fits emoji size
+                - android:layout_height="wrap_content" -> Fits emoji size
+                - android:layout_gravity="center" -> Aligns emoji directly in center of FrameLayout
+                - android:text="🛡️" -> Security shield emoji
+                - android:textSize="30sp" -> 30sp font size
+            -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="🛡️"
+                android:textSize="30sp" />
+        </FrameLayout>
+
+        <!--
+            Brand Name Layout: Dual-tone title ("POCKET" in white, "HONEYPOT" in emerald)
+            - android:layout_width="wrap_content" -> Wraps title text width
+            - android:layout_height="wrap_content" -> Wraps title text height
+            - android:orientation="horizontal" -> Lays out words side-by-side
+            - android:gravity="center_vertical" -> Centers words along vertical axis
+        -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <!-- "POCKET" in crisp white text -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="POCKET"
+                android:textColor="@color/text_primary"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-black"
+                android:letterSpacing="0.06" />
+
+            <!-- "HONEYPOT" in bright cyber emerald text -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="HONEYPOT"
+                android:textColor="@color/accent"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-black"
+                android:letterSpacing="0.06"
+                android:layout_marginStart="4dp" />
+        </LinearLayout>
+
+        <!--
+            Security Headline: SOC access portal tag
+            - android:id="@+id/auth_headline" -> In Java: headline text reference
+            - android:layout_width="wrap_content" -> Fits text width
+            - android:layout_height="wrap_content" -> Fits text height
+            - android:text="SECURITY ANALYST ACCESS PORTAL" -> Professional subtitle
+            - android:textColor="@color/text_secondary" -> Secondary muted text color
+            - android:textSize="11sp" -> Compact monospace caption
+            - android:fontFamily="monospace" -> Terminal font
+            - android:textStyle="bold" -> Bold weight
+            - android:letterSpacing="0.08" -> Slight kerning expansion for military/cyber style
+            - android:layout_marginTop="4dp" -> 4dp gap below title
+            - android:layout_marginBottom="20dp" -> 20dp gap above tabs
+        -->
+        <TextView
+            android:id="@+id/auth_headline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="SECURITY ANALYST ACCESS PORTAL"
+            android:textColor="@color/text_secondary"
+            android:textSize="11sp"
+            android:fontFamily="monospace"
+            android:textStyle="bold"
+            android:letterSpacing="0.08"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="20dp" />
+
+        <!--
+            Tab Selector: Segmented pill bar switching between Login and Register views
+            - android:layout_width="match_parent" -> Stretches across parent width
+            - android:layout_height="48dp" -> 48dp standard touch target height
+            - android:orientation="horizontal" -> Two tab buttons side-by-side
+            - android:background="@drawable/badge_background" -> Rounded capsule pill container
+            - android:backgroundTint="@color/card" -> Dark card background surface (#161B22)
+            - android:padding="4dp" -> 4dp padding creating inset pill appearance
+            - android:layout_marginBottom="20dp" -> 20dp spacing below tab bar
+        -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:orientation="horizontal"
+            android:background="@drawable/badge_background"
+            android:backgroundTint="@color/card"
+            android:padding="4dp"
+            android:layout_marginBottom="20dp">
+
+            <!-- "Sign In" Tab Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/tab_login"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="Sign In"
+                android:textColor="@color/bg"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/accent"
+                app:cornerRadius="12dp"
+                app:elevation="0dp"
+                android:textAllCaps="false" />
+
+            <!-- "Register New User" Tab Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/tab_register"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="Register New User"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:backgroundTint="@android:color/transparent"
+                app:cornerRadius="12dp"
+                app:elevation="0dp"
+                android:textAllCaps="false" />
+        </LinearLayout>
+
+        <!-- ================================================================= -->
+        <!-- CONTAINER A: LOGIN VIEW                                           -->
+        <!-- ================================================================= -->
+        <!--
+            Login View Layout: Contains username input, pattern unlock, and password option
+            - android:id="@+id/layout_login" -> Toggled in Java: setVisibility(VISIBLE/GONE)
+            - android:layout_width="match_parent" -> Fills width
+            - android:layout_height="wrap_content" -> Fits content
+            - android:orientation="vertical" -> Stacks input elements vertically
+            - android:gravity="center_horizontal" -> Centers pattern and buttons
+            - android:visibility="visible" -> Shown by default when activity starts
+        -->
+        <LinearLayout
+            android:id="@+id/layout_login"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:visibility="visible">
+
+            <!--
+                Username Input Field (Material TextInputLayout with rounded corners):
+                - android:layout_width="match_parent" -> Fills full container width
+                - android:layout_height="wrap_content" -> Fits edit text height
+                - android:layout_marginBottom="12dp" -> 12dp spacing below input field
+                - app:boxBackgroundColor="@color/card" -> Dark input box background
+                - app:boxStrokeColor="@color/accent" -> Emerald accent highlight on focus
+                - app:boxCornerRadius...="14dp" -> 14dp rounded box corners
+                - android:textColorHint="@color/text_secondary" -> Hint label color
+                - app:hintTextColor="@color/accent" -> Focused floating hint color
+            -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                app:boxBackgroundColor="@color/card"
+                app:boxStrokeColor="@color/accent"
+                app:boxCornerRadiusTopStart="14dp"
+                app:boxCornerRadiusTopEnd="14dp"
+                app:boxCornerRadiusBottomStart="14dp"
+                app:boxCornerRadiusBottomEnd="14dp"
+                android:textColorHint="@color/text_secondary"
+                app:hintTextColor="@color/accent">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/input_login_username"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Username / Callsign"
+                    android:textColor="@color/text_primary"
+                    android:inputType="text" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!--
+                Pattern Mode Container: Houses prompt label and custom PatternLockView canvas
+                - android:id="@+id/container_pattern_login" -> Toggled when switching to password mode
+                - android:layout_width="match_parent" -> Spans width
+                - android:layout_height="wrap_content" -> Fits pattern card height
+                - android:orientation="vertical" -> Stacks prompt above pattern canvas
+                - android:gravity="center_horizontal" -> Centers canvas on screen
+            -->
+            <LinearLayout
+                android:id="@+id/container_pattern_login"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center_horizontal">
+
+                <TextView
+                    android:id="@+id/login_pattern_prompt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Draw your unlock pattern below"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="12dp" />
+
+                <!-- Card container framing the 3x3 pattern lock drawing canvas -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="290dp"
+                    android:layout_height="290dp"
+                    app:cardBackgroundColor="@color/card"
+                    app:cardCornerRadius="22dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/stroke"
+                    app:strokeWidth="1.5dp">
+
+                    <!-- Custom View: Custom 3x3 tactile pattern lock touch canvas -->
+                    <com.thunderlock.pockethoneypot.PatternLockView
+                        android:id="@+id/pattern_lock_view"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:padding="18dp" />
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <!--
+                Password Mode Container: Fallback when user prefers text password unlock
+                - android:id="@+id/container_password_login" -> Shown when "Use Password" button is tapped
+                - android:layout_width="match_parent" -> Spans container width
+                - android:layout_height="wrap_content" -> Fits content
+                - android:orientation="vertical" -> Stacks password input and login button
+                - android:visibility="gone" -> Hidden by default (pattern is primary)
+            -->
+            <LinearLayout
+                android:id="@+id/container_password_login"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <!-- Password Input Layout with toggle eye icon -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    app:boxBackgroundColor="@color/card"
+                    app:boxStrokeColor="@color/accent"
+                    app:boxCornerRadiusTopStart="14dp"
+                    app:boxCornerRadiusTopEnd="14dp"
+                    app:boxCornerRadiusBottomStart="14dp"
+                    app:boxCornerRadiusBottomEnd="14dp"
+                    android:textColorHint="@color/text_secondary"
+                    app:hintTextColor="@color/accent"
+                    app:passwordToggleEnabled="true"
+                    app:passwordToggleTint="@color/text_secondary">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/input_login_password"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Master Password"
+                        android:textColor="@color/text_primary"
+                        android:inputType="textPassword" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Password Unlock Button -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_login_password"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:text="Unlock Terminal ➔"
+                    android:textColor="@color/bg"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@color/accent"
+                    app:cornerRadius="14dp"
+                    app:elevation="0dp"
+                    android:textAllCaps="false" />
+            </LinearLayout>
+
+            <!-- Toggle Auth Method Button: Switches between Pattern and Password modes -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_switch_auth_method"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Use Password instead of Pattern"
+                android:textColor="@color/accent"
+                android:textSize="13sp"
+                android:layout_marginTop="12dp"
+                android:textAllCaps="false" />
+        </LinearLayout>
+
+        <!-- ================================================================= -->
+        <!-- CONTAINER B: REGISTRATION VIEW                                    -->
+        <!-- ================================================================= -->
+        <!--
+            Registration View Layout: Registers new analyst with username, password, and pattern
+            - android:id="@+id/layout_register" -> Toggled in Java: setVisibility(VISIBLE/GONE)
+            - android:layout_width="match_parent" -> Fills container width
+            - android:layout_height="wrap_content" -> Fits content
+            - android:orientation="vertical" -> Stacks fields top-to-bottom
+            - android:visibility="gone" -> Hidden initially until user taps Register tab
+        -->
+        <LinearLayout
+            android:id="@+id/layout_register"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <!-- New Username Input -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                app:boxBackgroundColor="@color/card"
+                app:boxStrokeColor="@color/accent"
+                app:boxCornerRadiusTopStart="14dp"
+                app:boxCornerRadiusTopEnd="14dp"
+                app:boxCornerRadiusBottomStart="14dp"
+                app:boxCornerRadiusBottomEnd="14dp"
+                android:textColorHint="@color/text_secondary"
+                app:hintTextColor="@color/accent">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/input_reg_username"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Choose Username"
+                    android:textColor="@color/text_primary"
+                    android:inputType="text" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- New Password Input -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:boxBackgroundColor="@color/card"
+                app:boxStrokeColor="@color/accent"
+                app:boxCornerRadiusTopStart="14dp"
+                app:boxCornerRadiusTopEnd="14dp"
+                app:boxCornerRadiusBottomStart="14dp"
+                app:boxCornerRadiusBottomEnd="14dp"
+                android:textColorHint="@color/text_secondary"
+                app:hintTextColor="@color/accent"
+                app:passwordToggleEnabled="true"
+                app:passwordToggleTint="@color/text_secondary">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/input_reg_password"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Choose Password (min 4 chars)"
+                    android:textColor="@color/text_primary"
+                    android:inputType="textPassword" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Pattern Setup Instructions Label -->
+            <TextView
+                android:id="@+id/reg_pattern_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Draw your personal unlock pattern (min 3 dots):"
+                android:textColor="@color/accent"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="10dp" />
+
+            <!-- Pattern Canvas Card for Registration -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="280dp"
+                android:layout_height="280dp"
+                android:layout_gravity="center_horizontal"
+                app:cardBackgroundColor="@color/card"
+                app:cardCornerRadius="22dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/stroke"
+                app:strokeWidth="1.5dp"
+                android:layout_marginBottom="16dp">
+
+                <!-- Custom View: PatternLockView for capturing registration pattern -->
+                <com.thunderlock.pockethoneypot.PatternLockView
+                    android:id="@+id/reg_pattern_lock_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center"
+                    android:padding="16dp" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Complete Registration Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_complete_registration"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="Create Account &amp; Log In"
+                android:textColor="@color/bg"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/accent"
+                app:cornerRadius="14dp"
+                app:elevation="0dp"
+                android:textAllCaps="false" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

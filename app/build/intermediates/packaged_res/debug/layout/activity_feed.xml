@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- XML declaration specifying standard UTF-8 character encoding -->
+
+<!--
+    =============================================================================
+    ACTIVITY_FEED.XML - Real-Time Live Attack Stream Screen
+    =============================================================================
+    Displays the chronological stream of all captured attack events (newest first).
+    Contains:
+    1. MaterialToolbar with back navigation arrow.
+    2. Empty state view: Shown when no attacks have been captured yet.
+    3. RecyclerView: High-performance scrollable list populated by AttackAdapter.
+-->
+
+<!--
+    Root LinearLayout: Stacks toolbar, empty state, and recycler view vertically
+    - xmlns:android -> Android framework namespace for core layout attributes
+    - xmlns:app -> Material components namespace for custom properties
+    - android:layout_width="match_parent" -> Takes 100% of the screen width
+    - android:layout_height="match_parent" -> Takes 100% of the screen height
+    - android:orientation="vertical" -> Stacks child views in a vertical column
+    - android:background="@color/bg" -> Midnight dark background color (#0D1117)
+    - android:keepScreenOn="true" -> Prevents phone screen from sleeping while monitoring
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg"
+    android:keepScreenOn="true">
+
+    <!--
+        MaterialToolbar: Top App Bar with back navigation
+        - android:id="@+id/toolbar" -> ID used in FeedActivity to handle back navigation click
+        - android:layout_width="match_parent" -> Spans entire screen width
+        - android:layout_height="?attr/actionBarSize" -> Standard toolbar height (~56dp)
+        - style="@style/ToolbarStyle" -> Applies dark theme toolbar text and colors
+        - app:title="Live Attack Stream" -> Title displayed at the top of the feed screen
+        - app:navigationIcon="@drawable/ic_back" -> Arrow icon that returns user to Dashboard
+    -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        style="@style/ToolbarStyle"
+        app:title="Live Attack Stream"
+        app:navigationIcon="@drawable/ic_back" />
+
+    <!--
+        Empty State LinearLayout: Friendly placeholder shown when AttackStore has 0 events
+        - android:id="@+id/empty_layout" -> Toggled in Java: setVisibility(VISIBLE/GONE)
+        - android:layout_width="match_parent" -> Fills full screen width
+        - android:layout_height="match_parent" -> Fills remaining screen height
+        - android:orientation="vertical" -> Stacks icon, title, and subtitle vertically
+        - android:gravity="center" -> Centers all child elements horizontally and vertically
+        - android:padding="32dp" -> Generous padding around the content
+        - android:visibility="visible" -> Default state before attacks arrive
+    -->
+    <LinearLayout
+        android:id="@+id/empty_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="32dp"
+        android:visibility="visible">
+
+        <!--
+            Radar Icon: Visual illustration for empty state
+            - android:layout_width="wrap_content" -> Fits icon size
+            - android:layout_height="wrap_content" -> Fits icon size
+            - android:text="📡" -> Satellite dish / radar emoji
+            - android:textSize="56sp" -> Large prominent icon font size (56 scale-independent pixels)
+            - android:layout_marginBottom="16dp" -> 16dp spacing below the icon
+        -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="📡"
+            android:textSize="56sp"
+            android:layout_marginBottom="16dp" />
+
+        <!--
+            Empty State Headline: Primary notification message
+            - android:layout_width="wrap_content" -> Sized to fit text
+            - android:layout_height="wrap_content" -> Sized to fit text
+            - android:text="Radar Clear — No Attacks Captured" -> Reassuring status message
+            - android:textColor="@color/text_primary" -> High-contrast bright text color (#F0F6FC)
+            - android:textSize="18sp" -> Bold headline font size
+            - android:textStyle="bold" -> Thick font weight
+            - android:gravity="center" -> Aligns text in center
+            - android:layout_marginBottom="8dp" -> 8dp gap above description
+        -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Radar Clear — No Attacks Captured"
+            android:textColor="@color/text_primary"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="8dp" />
+
+        <!--
+            Empty State Instructions: Explains how to trigger attacks
+            - android:id="@+id/empty_text" -> Text ID for reference
+            - android:layout_width="wrap_content" -> Sized to text width
+            - android:layout_height="wrap_content" -> Sized to text height
+            - android:text="..." -> Clear action steps for testing
+            - android:textColor="@color/text_secondary" -> Subtle muted gray text (#8B949E)
+            - android:textSize="14sp" -> Body text font size
+            - android:gravity="center" -> Centers multi-line text
+            - android:lineSpacingExtra="3dp" -> Extra breathing room between text lines
+        -->
+        <TextView
+            android:id="@+id/empty_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Tap 'Simulate Attack' on the dashboard, or connect a real client via PowerShell / netcat on port 2222."
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:lineSpacingExtra="3dp" />
+    </LinearLayout>
+
+    <!--
+        RecyclerView: High-performance scrollable list of attack cards
+        - android:id="@+id/recycler_view" -> In Java: rv.setAdapter(adapter), rv.setLayoutManager(...)
+        - android:layout_width="match_parent" -> Fills full screen width
+        - android:layout_height="match_parent" -> Fills remaining screen height
+        - android:padding="16dp" -> 16dp inner edge padding so cards don't touch screen edges
+        - android:clipToPadding="false" -> Allows list items to scroll smoothly underneath padding
+        - android:visibility="gone" -> Hidden until first attack is received
+    -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recycler_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="16dp"
+        android:clipToPadding="false"
+        android:visibility="gone" />
+
+</LinearLayout>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- XML declaration specifying standard UTF-8 character encoding -->
+
+<!--
+    =============================================================================
+    ACTIVITY_RULES.XML - Detection Rules & Polymorphic Engine Inspector
+    =============================================================================
+    Container layout for the rules screen. Dynamic cards are added to rules_container
+    programmatically by RulesActivity.java.
+-->
+
+<!--
+    Root LinearLayout: The main outer container of the screen
+    - xmlns:android -> Links standard Android UI attributes (width, height, background)
+    - xmlns:app -> Links Material Design custom component attributes (app:title, app:cardCornerRadius)
+    - android:layout_width="match_parent" -> Expands container across the entire screen width
+    - android:layout_height="match_parent" -> Expands container across the entire screen height
+    - android:orientation="vertical" -> Stacks child views vertically from top to bottom
+    - android:background="@color/bg" -> Applies dark theme background color (#0D1117)
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg">
+
+    <!--
+        MaterialToolbar: Top App Bar with back navigation
+        - android:id="@+id/toolbar" -> Unique ID referenced in Java to attach back button click listener
+        - android:layout_width="match_parent" -> Stretches toolbar across entire screen width
+        - android:layout_height="?attr/actionBarSize" -> Uses Android default ActionBar height (~56dp)
+        - style="@style/ToolbarStyle" -> Applies dark theme toolbar text styling
+        - app:title="Detection Engine Rules" -> Screen header title text
+        - app:navigationIcon="@drawable/ic_back" -> Left arrow icon for navigating back
+    -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        style="@style/ToolbarStyle"
+        app:title="Detection Engine Rules"
+        app:navigationIcon="@drawable/ic_back" />
+
+    <!--
+        ScrollView: Enables vertical scrolling when content exceeds screen height
+        - android:layout_width="match_parent" -> Fills full screen width
+        - android:layout_height="match_parent" -> Occupies all remaining vertical space below toolbar
+        - android:fillViewport="true" -> Stretches inner layout to fill entire scroll area even if content is small
+    -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <!--
+            LinearLayout: Container where dynamic rule cards are injected
+            - android:id="@+id/rules_container" -> Referenced in Java: container.addView(card)
+            - android:layout_width="match_parent" -> Matches the width of the parent ScrollView
+            - android:layout_height="wrap_content" -> Height grows automatically as cards are added
+            - android:orientation="vertical" -> Stacks rule cards vertically top-to-bottom
+            - android:padding="16dp" -> 16dp spacing padding around inner content edges
+        -->
+        <LinearLayout
+            android:id="@+id/rules_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp" />
+
+    </ScrollView>
+</LinearLayout>
